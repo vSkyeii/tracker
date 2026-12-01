@@ -9,16 +9,16 @@
   <style>
     :root {
       --bg: #000000;
-      --card: #1c1c1e;
-      --card-elevated: #2c2c2e;
-      --text: #ffffff;
-      --muted: #8e8e93;
+      --card: #121214;
+      --card-elevated: #1c1c1f;
+      --text: #f5f5f7;
+      --muted: #86868b;
+      --accent: #ffffff;
       --blue: #0a84ff;
       --green: #30d158;
-      --orange: #ff9f0a;
       --red: #ff453a;
-      --border: #38383a;
-      --tab-height: 60px;
+      --border: #26262a;
+      --tab-height: 58px;
     }
 
     * {
@@ -35,6 +35,12 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    svg {
+      display: block;
+      flex-shrink: 0;
     }
 
     /* App Shell */
@@ -62,14 +68,15 @@
     /* Dashboard (3 locked tiles, no scrolling) */
     #dashboard-view {
       padding: calc(16px + env(safe-area-inset-top)) 16px 16px;
-      gap: 14px;
+      gap: 12px;
       overflow: hidden;
     }
 
     .tile {
       flex: 1;
       background: var(--card);
-      border-radius: 24px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
       padding: 20px;
       display: flex;
       flex-direction: column;
@@ -88,33 +95,35 @@
     }
 
     .tile-icon {
-      font-size: 30px;
-      margin-bottom: 6px;
+      color: var(--muted);
+      margin-bottom: 10px;
     }
 
     .big-num {
       font-size: 46px;
-      font-weight: 700;
-      letter-spacing: -1px;
-      line-height: 1.1;
+      font-weight: 600;
+      letter-spacing: -1.5px;
+      line-height: 1;
     }
 
     .tile-title {
-      font-size: 22px;
-      font-weight: 700;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
       line-height: 1.2;
     }
 
     .tile-label {
-      font-size: 15px;
+      font-size: 14px;
       color: var(--muted);
-      margin-top: 6px;
+      margin-top: 8px;
       font-weight: 500;
     }
 
     .tile-sub {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
+      opacity: 0.75;
       margin-top: 4px;
     }
 
@@ -122,16 +131,17 @@
     .start-btn {
       flex: 1;
       border: none;
-      border-radius: 24px;
-      background: linear-gradient(135deg, #0a84ff, #005bb5);
-      color: #ffffff;
+      border-radius: 20px;
+      background: var(--accent);
+      color: #000000;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 8px;
-      font-size: 23px;
-      font-weight: 700;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
       cursor: pointer;
     }
 
@@ -148,22 +158,25 @@
       border-bottom: 1px solid var(--border);
       background: var(--bg);
       min-height: 52px;
+      gap: 8px;
     }
 
     .nav-btn {
       background: none;
       border: none;
-      color: var(--blue);
-      font-size: 17px;
+      color: var(--text);
+      font-size: 15px;
       font-weight: 500;
       cursor: pointer;
       padding: 4px 0;
-      min-width: 72px;
-      text-align: left;
+      min-width: 64px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .nav-btn.right {
-      text-align: right;
+      justify-content: flex-end;
     }
 
     .nav-btn.save {
@@ -173,7 +186,7 @@
 
     .nav-btn.save:disabled {
       color: var(--muted);
-      opacity: 0.45;
+      opacity: 0.4;
       cursor: default;
     }
 
@@ -181,9 +194,14 @@
       color: var(--red);
     }
 
+    .nav-btn.muted {
+      color: var(--muted);
+    }
+
     .nav-title {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 600;
+      letter-spacing: -0.2px;
       text-align: center;
       flex: 1;
       white-space: nowrap;
@@ -203,10 +221,11 @@
     }
 
     .timer-display {
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
-      min-width: 64px;
+      min-width: 58px;
+      color: var(--text);
     }
 
     .timer-display.done {
@@ -221,39 +240,59 @@
     .timer-chip {
       background: var(--card-elevated);
       color: var(--text);
-      border: none;
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 13px;
-      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
     }
 
-    .timer-chip.active {
-      background: var(--orange);
-      color: #000;
+    .timer-chip:active {
+      background: var(--border);
     }
 
     .timer-stop {
-      background: var(--card-elevated);
-      color: var(--red);
-      border: none;
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 13px;
-      font-weight: 600;
+      background: none;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
     }
 
-    /* Workout View */
-    #workout-view, #history-detail-view {
+    /* Inputs & Add Bars */
+    #workout-view, #history-detail-view, #template-editor-view {
       padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .name-bar {
+      padding: 12px 16px 0;
+      background: var(--bg);
+    }
+
+    .name-bar input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .name-bar input:focus, .add-bar input:focus {
+      border-color: var(--muted);
     }
 
     .add-bar {
       display: flex;
-      gap: 10px;
-      padding: 14px 16px;
+      gap: 8px;
+      padding: 12px 16px;
       background: var(--bg);
       border-bottom: 1px solid var(--border);
     }
@@ -263,19 +302,19 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       color: var(--text);
       font-size: 16px;
       outline: none;
     }
 
     .add-bar button {
-      background: var(--blue);
-      color: #fff;
+      background: var(--accent);
+      color: #000;
       border: none;
       border-radius: 12px;
-      padding: 0 18px;
-      font-size: 16px;
+      padding: 0 16px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -286,29 +325,30 @@
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       -webkit-overflow-scrolling: touch;
     }
 
     .empty-state {
       text-align: center;
       color: var(--muted);
-      margin-top: 60px;
-      font-size: 16px;
+      margin-top: 64px;
+      font-size: 15px;
       line-height: 1.5;
     }
 
     /* Hierarchical Exercise Dropdown */
     details.exercise-card {
       background: var(--card);
-      border-radius: 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
       overflow: hidden;
     }
 
     details.exercise-card summary {
       list-style: none;
-      padding: 16px;
-      font-size: 17px;
+      padding: 14px 16px;
+      font-size: 16px;
       font-weight: 600;
       display: flex;
       justify-content: space-between;
@@ -327,10 +367,8 @@
     }
 
     .chevron {
-      display: inline-block;
-      transition: transform 0.2s ease;
       color: var(--muted);
-      font-size: 13px;
+      transition: transform 0.2s ease;
     }
 
     details[open] .chevron {
@@ -340,31 +378,35 @@
     .delete-ex-btn {
       background: none;
       border: none;
-      color: var(--red);
-      font-size: 14px;
-      padding: 4px 8px;
+      color: var(--muted);
+      padding: 4px;
       cursor: pointer;
+    }
+
+    .delete-ex-btn:active {
+      color: var(--red);
     }
 
     .sets-container {
       border-top: 1px solid var(--border);
-      padding: 8px 16px 14px;
+      padding: 10px 16px 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .set-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 4px 0;
+      padding: 2px 0;
       gap: 10px;
     }
 
     .set-label {
-      font-size: 16px;
-      color: var(--text);
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
     }
 
     .set-inputs {
@@ -374,40 +416,40 @@
     }
 
     .num-input {
-      width: 74px;
-      height: 38px;
+      width: 72px;
+      height: 36px;
       background: var(--card-elevated);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 9px;
       color: var(--text);
-      font-size: 16px;
+      font-size: 15px;
       text-align: center;
       outline: none;
     }
 
     .num-input:focus {
-      border-color: var(--blue);
+      border-color: var(--muted);
     }
 
     .add-set-btn {
-      margin-top: 4px;
+      margin-top: 6px;
       background: var(--card-elevated);
-      color: var(--blue);
-      border: none;
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px;
-      font-size: 15px;
-      font-weight: 600;
+      padding: 9px;
+      font-size: 14px;
+      font-weight: 500;
       cursor: pointer;
       width: 100%;
     }
 
-    /* History List */
-    .history-card {
+    /* List Cards (History & Routines) */
+    .list-card {
       background: var(--card);
-      border: none;
-      border-radius: 16px;
-      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
       width: 100%;
       color: var(--text);
       display: flex;
@@ -415,60 +457,116 @@
       align-items: center;
       text-align: left;
       cursor: pointer;
+      gap: 12px;
     }
 
-    .history-card:active {
+    .list-card:active {
       background: var(--card-elevated);
     }
 
-    .history-date {
-      font-size: 17px;
-      font-weight: 600;
+    .list-card-main {
+      flex: 1;
+      min-width: 0;
     }
 
-    .history-meta {
+    .list-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .list-card-meta {
       font-size: 13px;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .history-chevron {
+    .list-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       color: var(--muted);
-      font-size: 20px;
-      font-weight: 600;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .icon-btn:active {
+      color: var(--red);
+    }
+
+    /* Backup Bar in History */
+    .backup-bar {
+      display: flex;
+      gap: 10px;
+      padding: 12px 16px 0;
+    }
+
+    .backup-btn {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .backup-btn:active {
+      background: var(--card-elevated);
     }
 
     /* History Detail View */
     .detail-card {
       background: var(--card);
-      border-radius: 16px;
-      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
     }
 
     .detail-ex-name {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 600;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .detail-set-row {
       display: flex;
       justify-content: space-between;
-      padding: 6px 0;
-      font-size: 15px;
+      padding: 5px 0;
+      font-size: 14px;
+      color: var(--muted);
     }
 
     .detail-reps {
-      color: var(--muted);
-      font-weight: 600;
+      color: var(--text);
+      font-weight: 500;
     }
 
     /* Bottom Tab Bar */
     .tab-bar {
       display: flex;
-      background: rgba(28, 28, 30, 0.95);
+      background: rgba(12, 12, 14, 0.96);
       border-top: 1px solid var(--border);
       padding-bottom: env(safe-area-inset-bottom);
       height: calc(var(--tab-height) + env(safe-area-inset-bottom));
@@ -487,19 +585,14 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
     }
 
-    .tab-btn .tab-icon {
-      font-size: 21px;
-      line-height: 1;
-    }
-
     .tab-btn.active {
-      color: var(--blue);
+      color: var(--text);
     }
   </style>
 </head>
@@ -509,7 +602,11 @@
     <main id="dashboard-view" class="view active">
       <!-- Tile 1: Workouts This Week -->
       <section class="tile">
-        <div class="tile-icon">🏋️</div>
+        <div class="tile-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M3 10v4"/><path d="M21 10v4"/><path d="M6 8v8"/><path d="M18 8v8"/>
+          </svg>
+        </div>
         <div class="big-num" id="week-count">0</div>
         <div class="tile-label">Workouts This Week</div>
         <div class="tile-sub" id="total-count">0 total logged</div>
@@ -517,33 +614,72 @@
 
       <!-- Tile 2: Last Workout -->
       <section class="tile clickable" onclick="openLastWorkout()">
-        <div class="tile-icon">🗓️</div>
+        <div class="tile-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/>
+          </svg>
+        </div>
         <div class="tile-title" id="last-workout-date">No workouts yet</div>
         <div class="tile-label" id="last-workout-meta">Tap Start Workout below</div>
       </section>
 
       <!-- Tile 3: Start Workout -->
-      <button class="start-btn" onclick="openWorkout()">
-        <span style="font-size: 36px;">▶</span>
+      <button class="start-btn" onclick="startBlankWorkout()">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="6 4 20 12 6 20 6 4"/>
+        </svg>
         <span>Start Workout</span>
       </button>
+    </main>
+
+    <!-- ROUTINES (PRESAVED WORKOUTS) TAB VIEW -->
+    <main id="templates-view" class="view">
+      <header class="nav-bar">
+        <span style="min-width: 64px;"></span>
+        <span class="nav-title">Routines</span>
+        <button class="nav-btn right" onclick="openTemplateEditor()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New
+        </button>
+      </header>
+      <div class="scroll-list" id="templates-list"></div>
     </main>
 
     <!-- HISTORY TAB VIEW -->
     <main id="history-view" class="view">
       <header class="nav-bar">
-        <span style="min-width: 72px;"></span>
+        <span style="min-width: 64px;"></span>
         <span class="nav-title">History</span>
-        <span style="min-width: 72px;"></span>
+        <span style="min-width: 64px;"></span>
       </header>
+
+      <div class="backup-bar">
+        <button class="backup-btn" onclick="exportBackup()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Export Backup
+        </button>
+        <button class="backup-btn" onclick="document.getElementById('import-file').click()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          Import Backup
+        </button>
+        <input type="file" id="import-file" accept=".json,application/json" style="display:none" onchange="importBackup(event)" />
+      </div>
+
       <div class="scroll-list" id="history-list"></div>
     </main>
 
     <!-- ACTIVE WORKOUT VIEW -->
     <main id="workout-view" class="view">
       <header class="nav-bar">
-        <button class="nav-btn" onclick="switchTab('dashboard')">‹ Back</button>
-        <span class="nav-title">Workout</span>
+        <button class="nav-btn muted" onclick="switchTab('dashboard')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </button>
+        <span class="nav-title" id="workout-nav-title">Workout</span>
         <button class="nav-btn right save" id="save-workout-btn" onclick="saveWorkout()" disabled>Save</button>
       </header>
 
@@ -558,20 +694,41 @@
         </div>
       </div>
 
-      <form class="add-bar" onsubmit="addExercise(event)">
-        <input type="text" id="exercise-input" placeholder="Exercise name (e.g. Bench Press)" autocomplete="off" />
+      <form class="add-bar" onsubmit="addExercise(event, 'workout')">
+        <input type="text" id="workout-exercise-input" placeholder="Exercise name" autocomplete="off" />
         <button type="submit">Add</button>
       </form>
 
-      <div class="scroll-list" id="exercise-list">
-        <div class="empty-state">No exercises yet.<br />Type a name above and tap Add.</div>
+      <div class="scroll-list" id="workout-exercise-list"></div>
+    </main>
+
+    <!-- CREATE ROUTINE VIEW -->
+    <main id="template-editor-view" class="view">
+      <header class="nav-bar">
+        <button class="nav-btn muted" onclick="switchTab('templates')">Cancel</button>
+        <span class="nav-title">New Routine</span>
+        <button class="nav-btn right save" id="save-template-btn" onclick="saveTemplate()" disabled>Save</button>
+      </header>
+
+      <div class="name-bar">
+        <input type="text" id="template-name-input" placeholder="Routine name (e.g. Push Day)" autocomplete="off" oninput="updateTemplateSaveState()" />
       </div>
+
+      <form class="add-bar" onsubmit="addExercise(event, 'template')">
+        <input type="text" id="template-exercise-input" placeholder="Add exercise" autocomplete="off" />
+        <button type="submit">Add</button>
+      </form>
+
+      <div class="scroll-list" id="template-exercise-list"></div>
     </main>
 
     <!-- SAVED WORKOUT DETAIL VIEW -->
     <main id="history-detail-view" class="view">
       <header class="nav-bar">
-        <button class="nav-btn" onclick="switchTab('history')">‹ History</button>
+        <button class="nav-btn muted" onclick="switchTab('history')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          History
+        </button>
         <span class="nav-title" id="detail-title">Workout</span>
         <button class="nav-btn right danger" onclick="deleteSelectedHistory()">Delete</button>
       </header>
@@ -581,11 +738,21 @@
     <!-- BOTTOM TAB BAR -->
     <nav class="tab-bar" id="tab-bar">
       <button class="tab-btn active" id="tab-dashboard" onclick="switchTab('dashboard')">
-        <span class="tab-icon">🏠</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
         <span>Dashboard</span>
       </button>
+      <button class="tab-btn" id="tab-templates" onclick="switchTab('templates')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/>
+        </svg>
+        <span>Routines</span>
+      </button>
       <button class="tab-btn" id="tab-history" onclick="switchTab('history')">
-        <span class="tab-icon">📅</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>
+        </svg>
         <span>History</span>
       </button>
     </nav>
@@ -593,8 +760,10 @@
 
   <script>
     // --- State ---
-    let exercises = [];
+    let workoutExercises = [];
+    let templateExercises = [];
     let workoutHistory = JSON.parse(localStorage.getItem("workoutHistory") || "[]");
+    let workoutTemplates = JSON.parse(localStorage.getItem("workoutTemplates") || "[]");
     let selectedHistoryId = null;
 
     // Rest Timer State
@@ -605,10 +774,7 @@
     function renderDashboard() {
       const now = Date.now();
       const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
-      const weekCount = workoutHistory.filter(w => {
-        const ts = w.timestamp || w.id;
-        return now - ts <= sevenDaysMs;
-      }).length;
+      const weekCount = workoutHistory.filter(w => (now - (w.timestamp || w.id)) <= sevenDaysMs).length;
 
       document.getElementById("week-count").textContent = weekCount;
       document.getElementById("total-count").textContent =
@@ -625,7 +791,7 @@
         const exCount = last.exercises.length;
         const setCount = last.exercises.reduce((sum, ex) => sum + ex.sets.length, 0);
         lastDateEl.textContent = last.dateName;
-        lastMetaEl.textContent = `Last workout · ${exCount} ex, ${setCount} sets`;
+        lastMetaEl.textContent = `${exCount} ex · ${setCount} sets`;
       }
     }
 
@@ -649,6 +815,10 @@
         document.getElementById("tab-dashboard").classList.add("active");
         renderDashboard();
         showView("dashboard-view", true);
+      } else if (tab === "templates") {
+        document.getElementById("tab-templates").classList.add("active");
+        renderTemplates();
+        showView("templates-view", true);
       } else if (tab === "history") {
         document.getElementById("tab-history").classList.add("active");
         renderHistory();
@@ -656,8 +826,25 @@
       }
     }
 
-    function openWorkout() {
-      renderExercises();
+    function startBlankWorkout() {
+      document.getElementById("workout-nav-title").textContent = "Workout";
+      renderExerciseList("workout");
+      showView("workout-view", false);
+    }
+
+    function startFromTemplate(templateId) {
+      const tpl = workoutTemplates.find(t => t.id === templateId);
+      if (!tpl) return;
+
+      workoutExercises = tpl.exercises.map((ex, i) => ({
+        id: Date.now() + i,
+        name: ex.name,
+        open: true,
+        sets: ex.sets.map(s => ({ weight: s.weight || "", reps: s.reps || "" }))
+      }));
+
+      document.getElementById("workout-nav-title").textContent = tpl.name;
+      renderExerciseList("workout");
       showView("workout-view", false);
     }
 
@@ -695,14 +882,23 @@
       el.classList.toggle("done", isDone);
     }
 
-    // --- Active Workout Logic ---
-    function addExercise(e) {
+    // --- Shared Exercise List Logic (Workout + Template Editor) ---
+    function getListRef(mode) {
+      return mode === "workout" ? workoutExercises : templateExercises;
+    }
+
+    function setListRef(mode, newList) {
+      if (mode === "workout") workoutExercises = newList;
+      else templateExercises = newList;
+    }
+
+    function addExercise(e, mode) {
       e.preventDefault();
-      const input = document.getElementById("exercise-input");
+      const input = document.getElementById(mode === "workout" ? "workout-exercise-input" : "template-exercise-input");
       const name = input.value.trim();
       if (!name) return;
 
-      exercises.push({
+      getListRef(mode).push({
         id: Date.now(),
         name,
         open: true,
@@ -710,54 +906,61 @@
       });
 
       input.value = "";
-      renderExercises();
+      renderExerciseList(mode);
     }
 
-    function addSet(exId) {
-      const ex = exercises.find(item => item.id === exId);
+    function addSet(mode, exId) {
+      const ex = getListRef(mode).find(item => item.id === exId);
       if (!ex) return;
       const lastWeight = ex.sets.length > 0 ? ex.sets[ex.sets.length - 1].weight : "";
       ex.sets.push({ weight: lastWeight, reps: "" });
       ex.open = true;
-      renderExercises();
+      renderExerciseList(mode);
     }
 
-    function updateSetField(exId, setIndex, field, value) {
-      const ex = exercises.find(item => item.id === exId);
+    function updateSetField(mode, exId, setIndex, field, value) {
+      const ex = getListRef(mode).find(item => item.id === exId);
       if (ex && ex.sets[setIndex]) {
         ex.sets[setIndex][field] = value;
       }
     }
 
-    function deleteExercise(event, exId) {
+    function deleteExercise(event, mode, exId) {
       event.preventDefault();
-      exercises = exercises.filter(item => item.id !== exId);
-      renderExercises();
+      setListRef(mode, getListRef(mode).filter(item => item.id !== exId));
+      renderExerciseList(mode);
     }
 
-    function toggleExercise(exId, isOpen) {
-      const ex = exercises.find(item => item.id === exId);
+    function toggleExercise(mode, exId, isOpen) {
+      const ex = getListRef(mode).find(item => item.id === exId);
       if (ex) ex.open = isOpen;
     }
 
-    function renderExercises() {
-      const list = document.getElementById("exercise-list");
-      const saveBtn = document.getElementById("save-workout-btn");
-      saveBtn.disabled = exercises.length === 0;
+    function renderExerciseList(mode) {
+      const list = getListRef(mode);
+      const container = document.getElementById(mode === "workout" ? "workout-exercise-list" : "template-exercise-list");
 
-      if (exercises.length === 0) {
-        list.innerHTML = `<div class="empty-state">No exercises yet.<br />Type a name above and tap Add.</div>`;
+      if (mode === "workout") {
+        document.getElementById("save-workout-btn").disabled = list.length === 0;
+      } else {
+        updateTemplateSaveState();
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state">No exercises yet.<br />Add an exercise above to begin.</div>`;
         return;
       }
 
-      list.innerHTML = exercises.map(ex => `
-        <details class="exercise-card" ${ex.open ? "open" : ""} ontoggle="toggleExercise(${ex.id}, this.open)">
+      container.innerHTML = list.map(ex => `
+        <details class="exercise-card" ${ex.open ? "open" : ""} ontoggle="toggleExercise('${mode}', ${ex.id}, this.open)">
           <summary>
             <div class="summary-left">
-              <span class="chevron">▶</span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
               <span>${escapeHtml(ex.name)}</span>
             </div>
-            <button class="delete-ex-btn" onclick="deleteExercise(event, ${ex.id})">Delete</button>
+            <button class="delete-ex-btn" onclick="deleteExercise(event, '${mode}', ${ex.id})" aria-label="Delete">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
           </summary>
           <div class="sets-container">
             ${ex.sets.map((s, idx) => `
@@ -770,7 +973,7 @@
                     inputmode="decimal"
                     placeholder="kg"
                     value="${escapeHtml(s.weight || "")}"
-                    oninput="updateSetField(${ex.id}, ${idx}, 'weight', this.value)"
+                    oninput="updateSetField('${mode}', ${ex.id}, ${idx}, 'weight', this.value)"
                   />
                   <input
                     class="num-input"
@@ -778,20 +981,88 @@
                     inputmode="numeric"
                     placeholder="Reps"
                     value="${escapeHtml(s.reps || "")}"
-                    oninput="updateSetField(${ex.id}, ${idx}, 'reps', this.value)"
+                    oninput="updateSetField('${mode}', ${ex.id}, ${idx}, 'reps', this.value)"
                   />
                 </div>
               </div>
             `).join("")}
-            <button class="add-set-btn" onclick="addSet(${ex.id})">+ Add Set</button>
+            <button class="add-set-btn" onclick="addSet('${mode}', ${ex.id})">+ Add Set</button>
           </div>
         </details>
       `).join("");
     }
 
-    // --- Save & History Logic ---
+    // --- Routines (Templates) ---
+    function openTemplateEditor() {
+      templateExercises = [];
+      document.getElementById("template-name-input").value = "";
+      document.getElementById("template-exercise-input").value = "";
+      renderExerciseList("template");
+      showView("template-editor-view", false);
+    }
+
+    function updateTemplateSaveState() {
+      const name = document.getElementById("template-name-input").value.trim();
+      document.getElementById("save-template-btn").disabled = !name || templateExercises.length === 0;
+    }
+
+    function saveTemplate() {
+      const name = document.getElementById("template-name-input").value.trim();
+      if (!name || templateExercises.length === 0) return;
+
+      const newTemplate = {
+        id: Date.now(),
+        name,
+        exercises: templateExercises.map(ex => ({
+          name: ex.name,
+          sets: ex.sets.map(s => ({ weight: s.weight || "", reps: s.reps || "" }))
+        }))
+      };
+
+      workoutTemplates.unshift(newTemplate);
+      localStorage.setItem("workoutTemplates", JSON.stringify(workoutTemplates));
+      templateExercises = [];
+      switchTab("templates");
+    }
+
+    function deleteTemplate(event, id) {
+      event.stopPropagation();
+      if (!confirm("Delete this routine?")) return;
+      workoutTemplates = workoutTemplates.filter(t => t.id !== id);
+      localStorage.setItem("workoutTemplates", JSON.stringify(workoutTemplates));
+      renderTemplates();
+    }
+
+    function renderTemplates() {
+      const list = document.getElementById("templates-list");
+
+      if (workoutTemplates.length === 0) {
+        list.innerHTML = `<div class="empty-state">No saved routines yet.<br />Tap + New to create a reusable workout.</div>`;
+        return;
+      }
+
+      list.innerHTML = workoutTemplates.map(tpl => {
+        const names = tpl.exercises.map(e => e.name).join(", ");
+        return `
+          <div class="list-card" onclick="startFromTemplate(${tpl.id})">
+            <div class="list-card-main">
+              <div class="list-card-title">${escapeHtml(tpl.name)}</div>
+              <div class="list-card-meta">${escapeHtml(names)}</div>
+            </div>
+            <div class="list-card-actions">
+              <button class="icon-btn" onclick="deleteTemplate(event, ${tpl.id})" aria-label="Delete routine">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+              </button>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // --- Save Workout & History ---
     function saveWorkout() {
-      if (exercises.length === 0) return;
+      if (workoutExercises.length === 0) return;
 
       const now = new Date();
       const dateName = now.toLocaleDateString(undefined, {
@@ -804,7 +1075,7 @@
         id: Date.now(),
         timestamp: now.getTime(),
         dateName,
-        exercises: exercises.map(ex => ({
+        exercises: workoutExercises.map(ex => ({
           name: ex.name,
           sets: ex.sets.map(s => ({ weight: s.weight || "", reps: s.reps || "" }))
         }))
@@ -813,9 +1084,9 @@
       workoutHistory.unshift(entry);
       localStorage.setItem("workoutHistory", JSON.stringify(workoutHistory));
 
-      exercises = [];
+      workoutExercises = [];
       resetRestTimer();
-      renderExercises();
+      renderExerciseList("workout");
       switchTab("history");
     }
 
@@ -831,12 +1102,14 @@
         const exCount = item.exercises.length;
         const setCount = item.exercises.reduce((sum, ex) => sum + ex.sets.length, 0);
         return `
-          <button class="history-card" onclick="openHistoryDetail(${item.id})">
-            <div>
-              <div class="history-date">${escapeHtml(item.dateName)}</div>
-              <div class="history-meta">${exCount} ${exCount === 1 ? "exercise" : "exercises"} · ${setCount} ${setCount === 1 ? "set" : "sets"}</div>
+          <button class="list-card" onclick="openHistoryDetail(${item.id})">
+            <div class="list-card-main">
+              <div class="list-card-title">${escapeHtml(item.dateName)}</div>
+              <div class="list-card-meta">${exCount} ${exCount === 1 ? "exercise" : "exercises"} · ${setCount} ${setCount === 1 ? "set" : "sets"}</div>
             </div>
-            <span class="history-chevron">›</span>
+            <div class="list-card-actions">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
           </button>
         `;
       }).join("");
@@ -857,7 +1130,7 @@
             const hasWeight = s.weight && s.weight !== "";
             const hasReps = s.reps && s.reps !== "";
             let text = "—";
-            if (hasWeight && hasReps) text = `${escapeHtml(s.weight)} kg × ${escapeHtml(s.reps)} reps`;
+            if (hasWeight && hasReps) text = `${escapeHtml(s.weight)} kg × ${escapeHtml(s.reps)}`;
             else if (hasReps) text = `${escapeHtml(s.reps)} reps`;
             else if (hasWeight) text = `${escapeHtml(s.weight)} kg`;
             return `
@@ -883,6 +1156,58 @@
       switchTab("history");
     }
 
+    // --- Export / Import JSON Backup ---
+    function exportBackup() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        workoutHistory,
+        workoutTemplates
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `workout-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data.workoutHistory) && !Array.isArray(data.workoutTemplates)) {
+            alert("Invalid backup file.");
+            return;
+          }
+          if (!confirm("Replace your current history and routines with this backup?")) return;
+
+          if (Array.isArray(data.workoutHistory)) {
+            workoutHistory = data.workoutHistory;
+            localStorage.setItem("workoutHistory", JSON.stringify(workoutHistory));
+          }
+          if (Array.isArray(data.workoutTemplates)) {
+            workoutTemplates = data.workoutTemplates;
+            localStorage.setItem("workoutTemplates", JSON.stringify(workoutTemplates));
+          }
+
+          renderDashboard();
+          renderTemplates();
+          renderHistory();
+          alert("Backup restored.");
+        } catch {
+          alert("Could not read backup file.");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -890,6 +1215,7 @@
     }
 
     renderDashboard();
+    renderTemplates();
     renderHistory();
   </script>
 </body>
